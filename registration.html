@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Register — Dream University</title>
+<style>
+:root {
+	--bg: #f4f7fb;
+	--card: #ffffff;
+	--accent: #2b6ef6;
+	--muted: #6b7280;
+	--danger: #e53e3e;
+	font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+		"Helvetica Neue", Arial;
+}
+
+* {
+	box-sizing: border-box
+}
+
+html, body {
+	height: 100%
+}
+
+body {
+	margin: 0;
+	background: linear-gradient(180deg, var(--bg), #eef3fb);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 32px;
+	color: #111827;
+}
+
+.container {
+	width: 100%;
+	max-width: 520px;
+	background: var(--card);
+	border-radius: 12px;
+	box-shadow: 0 6px 24px rgba(16, 24, 40, .08);
+	padding: 28px;
+}
+
+.brand {
+	text-align: center;
+	margin-bottom: 18px;
+}
+
+.brand h1 {
+	margin: 0;
+	font-size: 20px;
+	letter-spacing: 0.2px
+}
+
+p.lead {
+	margin: 8px 0 20px;
+	color: var(--muted);
+	font-size: 14px;
+	text-align: center
+}
+
+form {
+	display: grid;
+	gap: 12px
+}
+
+label {
+	font-size: 13px;
+	color: #111827;
+	display: block;
+	margin-bottom: 6px
+}
+
+.field {
+	position: relative;
+	display: flex;
+	flex-direction: column
+}
+
+input[type="text"], input[type="email"], input[type="password"] {
+	width: 100%;
+	padding: 12px;
+	border: 1px solid #e6e9ef;
+	border-radius: 8px;
+	font-size: 14px;
+	background: #fff;
+	outline: none;
+	transition: box-shadow .12s, border-color .12s
+}
+
+input:focus {
+	box-shadow: 0 0 0 4px rgba(43, 110, 246, 0.08);
+	border-color: var(--accent)
+}
+
+.row {
+	display: flex;
+	gap: 12px
+}
+
+.col {
+	flex: 1
+}
+
+button[type="submit"] {
+	width: 100%;
+	padding: 12px;
+	border-radius: 8px;
+	border: 0;
+	background: linear-gradient(90deg, var(--accent), #1f4fe1);
+	color: #fff;
+	font-weight: 600;
+	font-size: 15px;
+	cursor: pointer
+}
+
+button[type="submit"]:disabled {
+	opacity: .6;
+	cursor: not-allowed
+}
+
+.meta {
+	margin-top: 12px;
+	text-align: center;
+	font-size: 13px;
+	color: var(--muted)
+}
+
+a.inline {
+	color: var(--accent);
+	text-decoration: none
+}
+
+.error {
+	color: var(--danger);
+	font-size: 13px
+}
+
+@media ( max-width :520px) {
+	.container {
+		padding: 20px
+	}
+	.row {
+		flex-direction: column
+	}
+}
+</style>
+</head>
+<body>
+	<main class="container" aria-labelledby="register-heading">
+		<div class="brand">
+			<h1 id="register-heading">Create your account</h1>
+			<p class="lead">Join eLearning and start learning today</p>
+		</div>
+
+		<form id="regForm" novalidate>
+			<div class="row">
+				<div class="col field">
+					<label for="firstName">First name</label> <input id="firstName"
+						name="firstName" type="text" placeholder="First name" required
+						autocomplete="given-name" />
+				</div>
+				<div class="col field">
+					<label for="lastName">Last name</label> <input id="lastName"
+						name="lastName" type="text" placeholder="Last name" required
+						autocomplete="family-name" />
+				</div>
+			</div>
+
+			<div class="field">
+				<label for="email">Email</label> <input id="email" name="email"
+					type="email" inputmode="email" placeholder="you@example.com"
+					required autocomplete="email" />
+				<div id="emailError" class="error" aria-live="polite"
+					style="display: none"></div>
+			</div>
+
+			<div class="row">
+				<div class="col field">
+					<label for="password">Password</label> <input id="password"
+						name="password" type="password"
+						placeholder="At least 6 characters" required
+						autocomplete="new-password" />
+					<div id="pwError" class="error" aria-live="polite"
+						style="display: none"></div>
+				</div>
+				<div class="col field">
+					<label for="confirm">Confirm</label> <input id="confirm"
+						name="confirm" type="password" placeholder="Repeat password"
+						required autocomplete="new-password" />
+					<div id="confirmError" class="error" aria-live="polite"
+						style="display: none"></div>
+				</div>
+			</div>
+
+			<div>
+				<button type="submit" id="submitBtn">Create account</button>
+			</div>
+
+			<div id="formMessage" class="meta" aria-live="polite"
+				style="display: none"></div>
+
+			<div class="meta">
+				By signing up you agree to our <a href="terms.html" class="inline">Terms</a>
+				and <a href="privacy.html" class="inline">Privacy Policy</a>.
+			</div>
+			<div class="meta">
+				Already have an account? <a href="login.html" class="inline">Sign
+					in</a>
+			</div>
+		</form>
+	</main>
+
+	<script>
+        (function(){
+            const form = document.getElementById('regForm');
+            const firstName = document.getElementById('firstName');
+            const lastName = document.getElementById('lastName');
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            const confirm = document.getElementById('confirm');
+            const submitBtn = document.getElementById('submitBtn');
+            const emailError = document.getElementById('emailError');
+            const pwError = document.getElementById('pwError');
+            const confirmError = document.getElementById('confirmError');
+            const formMessage = document.getElementById('formMessage');
+
+            function showError(el,msg){ el.textContent = msg; el.style.display = msg ? 'block' : 'none'; }
+
+            function validate(){
+                let ok = true;
+                if(!firstName.value.trim()) ok = false;
+                if(!lastName.value.trim()) ok = false;
+
+                if(!email.value.trim()){
+                    showError(emailError,'Email is required.'); ok = false;
+                } else if(!/^\S+@\S+\.\S+$/.test(email.value.trim())){
+                    showError(emailError,'Please enter a valid email address.'); ok = false;
+                } else showError(emailError,'');
+
+                if(!password.value){ showError(pwError,'Password is required.'); ok = false; }
+                else if(password.value.length < 6){ showError(pwError,'Password must be at least 6 characters.'); ok = false; }
+                else showError(pwError,'');
+
+                if(confirm.value !== password.value){ showError(confirmError,'Passwords do not match.'); ok = false; }
+                else showError(confirmError,'');
+
+                submitBtn.disabled = !ok;
+                return ok;
+            }
+
+            [firstName,lastName,email,password,confirm].forEach(el=>el.addEventListener('input', validate));
+
+            form.addEventListener('submit', function(e){
+                e.preventDefault();
+                formMessage.style.display = 'none';
+                if(!validate()) return;
+                submitBtn.disabled = true; submitBtn.textContent = 'Creating...';
+
+                // Placeholder for real registration API call
+                setTimeout(()=>{
+                    formMessage.style.display = 'block';
+                    formMessage.style.color = 'green';
+                    formMessage.textContent = 'Account created. Redirecting to login...';
+                    setTimeout(()=> location.href = 'login.html', 900);
+                }, 900);
+            });
+
+            validate();
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!-- part-1
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Login â Dream University</title>
+<style>
+:root {
+	--bg: #f4f7fb;
+	--card: #ffffff;
+	--accent: #2b6ef6;
+	--muted: #6b7280;
+	--danger: #e53e3e;
+	font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+		"Helvetica Neue", Arial;
+}
+
+* {
+	box-sizing: border-box
+}
+
+html, body {
+	height: 100%
+}
+
+body {
+	margin: 0;
+	background: linear-gradient(180deg, var(--bg), #eef3fb);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 32px;
+	color: #111827;
+}
+
+.container {
+	width: 100%;
+	max-width: 420px;
+	background: var(--card);
+	border-radius: 12px;
+	box-shadow: 0 6px 24px rgba(16, 24, 40, .08);
+	padding: 28px;
+}
+
+.brand {
+	text-align: center;
+	margin-bottom: 18px;
+}
+
+.brand h1 {
+	margin: 0;
+	font-size: 20px;
+	letter-spacing: 0.2px;
+}
+
+p.lead {
+	margin: 8px 0 20px;
+	color: var(--muted);
+	font-size: 14px;
+	text-align: center;
+}
+
+form {
+	display: grid;
+	gap: 12px;
+}
+
+label {
+	font-size: 13px;
+	color: #111827;
+	display: block;
+	margin-bottom: 6px;
+}
+
+.field {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+}
+
+input[type="email"], input[type="password"] {
+	width: 100%;
+	padding: 12px 12px;
+	border: 1px solid #e6e9ef;
+	border-radius: 8px;
+	font-size: 14px;
+	background: #fff;
+	outline: none;
+	transition: box-shadow .12s, border-color .12s;
+}
+
+input:focus {
+	box-shadow: 0 0 0 4px rgba(43, 110, 246, 0.08);
+	border-color: var(--accent);
+}
+
+.password-row {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+}
+
+.toggle-pw {
+	background: transparent;
+	border: none;
+	color: var(--muted);
+	font-size: 13px;
+	cursor: pointer;
+	padding: 8px;
+}
+
+.options {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.checkbox {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+button[type="submit"] {
+	width: 100%;
+	padding: 12px;
+	border-radius: 8px;
+	border: 0;
+	background: linear-gradient(90deg, var(--accent), #1f4fe1);
+	color: #fff;
+	font-weight: 600;
+	font-size: 15px;
+	cursor: pointer;
+}
+
+button[type="submit"]:disabled {
+	opacity: .6;
+	cursor: not-allowed;
+}
+
+.meta {
+	margin-top: 12px;
+	text-align: center;
+	font-size: 13px;
+	color: var(--muted);
+}
+
+a.inline {
+	color: var(--accent);
+	text-decoration: none;
+}
+
+.error {
+	color: var(--danger);
+	font-size: 13px;
+}
+
+@media ( max-width :420px) {
+	.container {
+		padding: 20px
+	}
+}
+</style>
+</head>
+<body>
+	<main class="container" aria-labelledby="login-heading">
+		<div class="brand">
+			<h1 id="login-heading">Welcome back</h1>
+			<p class="lead">Sign in to continue to Dream University</p>
+			<p>
+				<%
+            String msg = (String)request.getAttribute("msg");
+            if(msg!=null)
+            	out.println(msg);
+            %>
+
+			</p>
+		</div>
+
+		<form id="loginForm" novalidate>
+			<div class="field">
+				<label for="email">Email</label> <input id="email" name="email"
+					type="email" inputmode="email" placeholder="you@example.com"
+					required autocomplete="email" />
+				<div id="emailError" class="error" aria-live="polite"
+					style="display: none"></div>
+			</div>
+
+			<div class="field">
+				<div
+					style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px">
+					<label for="password">Password</label>
+
+				</div>
+
+				<div class="password-row">
+					<input id="password" name="password" type="password"
+						placeholder="enter password" required
+						autocomplete="current-password" />
+					<button type="button" class="toggle-pw" id="togglePw"
+						aria-pressed="false" aria-label="Show password">Show</button>
+				</div>
+				<div id="pwError" class="error" aria-live="polite"
+					style="display: none"></div>
+			</div>
+
+			<div class="options">
+				<label class="checkbox"> <input type="checkbox"
+					id="remember" name="remember" /> <span
+					style="font-size: 13px; color: var(--muted)">Remember me</span>
+				
+				</span>
+			</div>
+
+			<div>
+				<button type="submit" id="submitBtn">Sign in</button>
+			</div>
+
+			<div id="formMessage" class="meta" aria-live="polite"
+				style="display: none"></div>
+			<a href="reg.jsp">New User Registration</a>
+		</form>
+	</main>
+
+
+</body>
+</html>
+
+ 
+
+
+ part-2
+ <%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Login — Dream University</title>
+
+Google Font
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+Icons
+<script src="https://kit.fontawesome.com/a2e0e6ad1b.js" crossorigin="anonymous"></script>
+
+<style>
+:root {
+	--bg1: #6a11cb;
+	--bg2: #2575fc;
+	--card: rgba(255, 255, 255, 0.15);
+	--border: rgba(255, 255, 255, 0.3);
+	--text: #fff;
+	--accent: #00d4ff;
+	--danger: #ff4b5c;
+	font-family: 'Poppins', sans-serif;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(135deg, var(--bg1), var(--bg2));
+	color: var(--text);
+	padding: 16px;
+	overflow: hidden;
+}
+
+.container {
+	width: 100%;
+	max-width: 400px;
+	background: var(--card);
+	border-radius: 20px;
+	backdrop-filter: blur(12px);
+	border: 1px solid var(--border);
+	box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+	padding: 32px 28px;
+	animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.brand {
+	text-align: center;
+	margin-bottom: 24px;
+}
+
+.brand h1 {
+	font-weight: 600;
+	font-size: 26px;
+	margin: 0;
+}
+
+.brand p {
+	font-size: 14px;
+	color: #e0e0e0;
+	margin: 8px 0 0;
+}
+
+form {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+label {
+	font-size: 14px;
+	margin-bottom: 5px;
+	color: #fff;
+}
+
+input[type="email"],
+input[type="password"] {
+	width: 100%;
+	padding: 12px 14px;
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+	font-size: 15px;
+	outline: none;
+	transition: all 0.3s ease;
+}
+
+input::placeholder {
+	color: rgba(255, 255, 255, 0.6);
+}
+
+input:focus {
+	box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.3);
+	border-color: var(--accent);
+}
+
+.password-row {
+	display: flex;
+	align-items: center;
+	position: relative;
+}
+
+.password-row .toggle-pw {
+	position: absolute;
+	right: 10px;
+	background: transparent;
+	border: none;
+	color: rgba(255, 255, 255, 0.7);
+	cursor: pointer;
+	font-size: 15px;
+}
+
+button[type="submit"] {
+	margin-top: 10px;
+	padding: 12px;
+	border-radius: 10px;
+	border: none;
+	background: linear-gradient(90deg, var(--accent), #4facfe);
+	color: #000;
+	font-weight: 600;
+	font-size: 15px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+button[type="submit"]:hover {
+	transform: scale(1.05);
+	box-shadow: 0 4px 10px rgba(0, 212, 255, 0.5);
+}
+
+a.inline, a {
+	color: var(--accent);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+.error {
+	color: var(--danger);
+	font-size: 13px;
+	text-align: center;
+}
+
+.meta {
+	text-align: center;
+	font-size: 13px;
+	margin-top: 10px;
+	color: #ccc;
+}
+</style>
+</head>
+
+<body>
+	<main class="container" aria-labelledby="login-heading">
+		<div class="brand">
+			<h1 id="login-heading">Welcome Back 👋</h1>
+			<p>Sign in to continue to <strong>Dream University</strong></p>
+			<p>
+				<%
+					String msg = (String)request.getAttribute("msg");
+					if(msg!=null)
+						out.println("<span class='error'>" + msg + "</span>");
+				%>
+			</p>
+		</div>
+
+		<form action="LoginServlet" method="post" novalidate>
+			<div class="field">
+				<label for="email">Email</label>
+				<input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email" />
+			</div>
+
+			<div class="field">
+				<label for="password">Password</label>
+				<div class="password-row">
+					<input id="password" name="password" type="password" placeholder="Enter your password" required />
+					<button type="button" class="toggle-pw" id="togglePw"><i class="fas fa-eye"></i></button>
+				</div>
+			</div>
+
+			<div class="options" style="display: flex; align-items: center; justify-content: space-between;">
+				<label style="font-size: 13px;">
+					<input type="checkbox" id="remember" name="remember" /> Remember me
+				</label>
+				<a href="#" style="font-size: 13px;">Forgot password?</a>
+			</div>
+
+			<button type="submit" id="submitBtn">Sign in</button>
+
+			<div class="meta">
+				New user? <a href="reg.jsp" class="inline">Register here</a>
+			</div>
+		</form>
+	</main>
+
+	<script>
+	const togglePw = document.getElementById("togglePw");
+	const pwField = document.getElementById("password");
+
+	togglePw.addEventListener("click", () => {
+	  const type = pwField.type === "password" ? "text" : "password";
+	  pwField.type = type;
+	  togglePw.innerHTML = type === "password" ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+	});
+	</script>
+</body>
+</html> -->
+ 
+ <!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="display:flex;align-items:center;justify-content:center;height:100vh;background:#f9f9f9;">
+  <div class="card p-4 shadow-sm" style="width:350px;">
+    <h4 class="text-center mb-3">Login</h4>
+    <form onsubmit="return redirectToHome(event)">
+      <div class="mb-3">
+        <label>Username</label>
+        <input type="text" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label>Password</label>
+        <input type="password" class="form-control" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+  </div>
+
+  <script>
+    function redirectToHome(event) {
+      event.preventDefault(); // page reload roko
+
+      // get URL parameter (role)
+      const params = new URLSearchParams(window.location.search);
+      const role = params.get("role");
+
+      if (role === "student") {
+        window.location.href = "Home2.jsp";
+      } else if (role === "admin") {
+        window.location.href = "home.jsp";
+      } else {
+        alert("Invalid role!");
+      }
+    }
+  </script>
+</body>
+</html>
+ 

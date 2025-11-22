@@ -1,0 +1,81 @@
+<!-- <!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Choose Role — Dream University</title>
+<link href="css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100vh;
+	background: rgb(0, 64, 64)
+}
+
+.card {
+	max-width: 520px;
+	width: 100%
+}
+</style>
+</head>
+<body>
+	<div class="card p-4 shadow-sm">
+		<h3 class="mb-3">Continue as</h3>
+		<p class="text-muted">Choose whether you want to view the site as
+			a Student or as an Admin (demo).</p>
+		<div class="d-flex gap-2">
+			<a href="login.jsp?role=student"
+				class="btn btn-outline-primary flex-fill">Student</a> <a
+				href="login.jsp?role=admin" class="btn btn-primary flex-fill">Admin</a>
+		</div>
+		<hr />
+		<p class="small text-muted mb-0">This is a client-side demo. Admin
+			has full CRUD; Student can only view their own data and results.</p>
+		<jsp:forward page="student.jsp" />
+		response.sendRedirect("student.jsp");
+	</div>
+</body>
+</html>
+ --><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Role - Dream University</title>
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: rgb(64, 0, 128);
+    }
+  </style>
+</head>
+<body>
+  <div class="card p-4 shadow-sm text-center">
+    <h4 class="mb-3">Choose Role</h4>
+    <p class="text-muted">Select how you want to access the site</p>
+    <div class="d-flex gap-3 justify-content-center">
+      <!-- Student Button -->
+      <a href="#" onclick="openLogin('student')" class="btn btn-outline-primary">Student</a>
+
+      <!-- Admin Button -->
+      <a href="#" onclick="openLogin('admin')" class="btn btn-primary">Admin</a>
+    </div>
+  </div>
+
+  <script>
+    function openLogin(role) {
+      // login page open karo with role parameter
+      const loginUrl = `login.html?role=${role}`;
+      // Redirect to login page
+      window.location.href = loginUrl;
+    }
+  </script>
+</body>
+</html>
+ 
